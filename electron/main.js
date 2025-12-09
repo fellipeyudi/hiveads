@@ -14,16 +14,19 @@ function createMainWindow() {
     mainWindow = new BrowserWindow({
         width: 464,
         height: 628,
-        useContentSize: true,
+
         show: false,
 
         frame: false,
         titleBarStyle: 'hiddenInset',
         transparent: true,
         backgroundColor: '#00000000',
-        hasShadow: true,
 
-        resizable: false,
+        hasShadow: false,
+
+        resizable: true,
+        maxWidth: 464,
+        maxHeight: 628,
         minWidth: 464,
         minHeight: 628,
 
@@ -53,6 +56,11 @@ function createMainWindow() {
         log.warn('Falha ao inicializar auto-update:', err)
     }
 }
+
+
+
+// Fix for transparency on Windows
+app.disableHardwareAcceleration()
 
 app.on('ready', () => {
     createMainWindow()

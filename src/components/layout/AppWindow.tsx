@@ -1,3 +1,4 @@
+
 // src/components/layout/AppWindow.tsx
 'use client'
 
@@ -14,8 +15,7 @@ export function AppWindow({ children }: AppWindowProps) {
     <div
       className="
         flex
-        h-screen
-        w-screen
+        h-full w-full
         overflow-hidden
         rounded-[18px]         /* corner radius 18 (igual Figma) */
         bg-white

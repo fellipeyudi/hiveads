@@ -16,9 +16,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR">
-      <body className="bg-[#020617] antialiased">
+      <body className="bg-transparent antialiased">
         <AuthProvider>
-          <div className="flex h-screen items-center justify-center p-4 bg-cover bg-center overflow-hidden">
+          <div className="h-full w-full overflow-hidden">
             {children}
           </div>
         </AuthProvider>

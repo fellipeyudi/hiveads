@@ -2,7 +2,7 @@
 // src/components/layout/AppWindowLogin.tsx
 'use client'
 
-import type { ReactNode } from 'react';
+import type { ReactNode } from 'react'
 
 interface AppWindowLoginProps {
   children: ReactNode
@@ -10,43 +10,36 @@ interface AppWindowLoginProps {
 
 export function AppWindowLogin({ children }: AppWindowLoginProps) {
   return (
-    <div
-      className="
-        flex
-        h-screen
-        w-screen
-        items-center
-        justify-center
-        bg-transparent
-      "
-    >
-      {/* Frame externo (borda da janela) */}
+    <div className="flex h-full w-full items-center justify-center bg-transparent">
+      {/* Frame externo = "Login" do Figma */}
       <div
         className="
           drag-region
           flex
           w-[464px]
+          h-[628px]
           flex-col
           rounded-[24px]
-          bg-[#F5F4F0]
-          shadow-[0_18px_45px_rgba(15,23,42,0.20)]
-          py-4               /* dá um respiro em cima/baixo */
+          bg-[#FFFEF8D9] shadow-[0_12px_50px_0_rgba(0,0,0,0.4)]
+          p-2
         "
+        style={{ clipPath: 'inset(0 round 24px)' }}
       >
-        {/* Fundo interno com degradê + radius menor */}
+        {/* Overlay interno com radius 16px */}
         <div
           className="
-            mx-2
             flex-1
             overflow-hidden
             rounded-[16px]
           "
           style={{
+            // topo levemente quente, mas MUITO sutil
             backgroundImage:
-              'radial-gradient(140% 140% at 50% 0%, #FFFEF8 0%, #FFFFFF 40%, #FFFFFF 80%)',
+              'linear-gradient(180deg, #FFFAF3 0%, #FFFFFF 45%)',
           }}
         >
-          <div className="no-drag flex h-full flex-col px-6 py-8">
+          {/* Padding interno ~16px nas laterais e topo */}
+          <div className="no-drag flex h-full flex-col px-4 pt-4 pb-8">
             {children}
           </div>
         </div>
